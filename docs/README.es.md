@@ -2,6 +2,8 @@
 
 # Basket Production
 
+<p align="center"><sub><a href="../README.md">🇺🇸 English</a> · <strong>🇪🇸 Español</strong></sub></p>
+
 Dashboard operativo para programación deportiva con Next.js, Tailwind y Supabase.
 
 ## Incluye
@@ -123,6 +125,3 @@ npm run import:csv -- ./archivo.csv America/Bogota
 - Si faltan variables de entorno, la app muestra un panel de setup en lugar de romper durante el build.
 - La auditoría se genera desde triggers SQL sobre `matches`, `people`, `roles` y `assignments`.
 - Los conflictos por solape se calculan en el detalle del partido usando la ventana `kickoff_at + duration_minutes`.
-
-<p align="center"><sub><a href="../README.md">🇺🇸 English</a> · <strong>🇪🇸 Español</strong></sub></p>
-
