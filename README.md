@@ -1,123 +1,134 @@
-# Basket Production
+<div align="center">
+  <img src="docs/assets/banner.svg" alt="Basket Production" width="880">
+  <p><sub><strong>🇺🇸 English</strong> · <a href="docs/README.es.md">🇪🇸 Español</a></sub></p>
+  <p>
+    <a href="https://github.com/Santiagoc57/DashboardBasketpass/actions/workflows/ci.yml"><img src="https://github.com/Santiagoc57/DashboardBasketpass/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+    <img src="https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs" alt="Next.js 16">
+    <img src="https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ecf8e?logo=supabase&logoColor=white" alt="Supabase">
+    <img src="https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss&logoColor=white" alt="Tailwind 4">
+    <img src="https://img.shields.io/badge/AI-Gemini-8e75ff" alt="Gemini">
+  </p>
+  <p><strong>An operations dashboard for live sports production: who works which game, with what role, and what happened on air.</strong></p>
+</div>
 
-Dashboard operativo para programación deportiva con Next.js, Tailwind y Supabase.
+**Basket Production** replaces the shared spreadsheet a broadcast team uses to plan a season. Every game is a record
+with its kickoff, league, production mode and crew; the grid shows the whole day or month at a glance, conflicts are
+detected automatically, and every change is audited. Crew members get a mobile page with only *their* day.
 
-## Incluye
+## Features
 
-- Login con Supabase Auth
-- Grilla por día o mes con buscador y filtros por liga, modo, estado y responsable
-- Detalle del partido con edición de datos base, asignaciones por rol, historial y conflictos por solape
-- ABM de personas y roles
-- Auditoría automática en `audit_log`
-- RLS para `admin`, `editor`, `coordinator`, `collaborator` y `viewer`
-- Link dinámico a Google Calendar y panel `GRUPO` con copiar / abrir WhatsApp
-- Importador CSV en `tools/import`
-- Primera pantalla móvil `Mi jornada` para colaboradores vinculados por correo o nombre a `Personal`
+| Feature | Description |
+| --- | --- |
+| **Schedule grid** | Day or month view with search and filters by league, mode, status and owner. |
+| **Game detail** | Edit the base data, assign people by role, see the change history and **overlap conflicts** (`kickoff + duration`). |
+| **People and roles** | Create, edit and remove crew and roles; each person can be linked to a login by email or name. |
+| **My day** (`/mi-jornada`) | A mobile-first page for collaborators with only the games they work. |
+| **Reports and incidents** | One closing report per game and any number of technical incidents, with PDF export (jsPDF). |
+| **Teams** | Clubs, venues and contacts, with team logos. |
+| **AI assist** | Gemini helps fill sections, read metrics from a screenshot (speed tests, stream stats) and suggest people. Model and key are set in Settings. |
+| **Share** | A dynamic Google Calendar link and a "GROUP" panel to copy the crew message or open WhatsApp. |
+| **Audit log** | SQL triggers on `matches`, `people`, `roles` and `assignments` write to `audit_log`. |
+| **Row-level security** | Roles `admin`, `editor`, `coordinator`, `collaborator` and `viewer`, enforced in Postgres. |
+| **CSV import** | Bring an existing spreadsheet: typical columns map automatically and the rest become roles. |
 
-## Stack
+## How it works
 
-- Next.js 16 App Router
-- Tailwind CSS 4
-- Supabase (`@supabase/ssr`, Postgres, Auth)
-
-## Calidad y proceso
-
-- `CHANGELOG.md`: historial de cambios relevantes
-- `CONTRIBUTING.md`: normas de desarrollo y definición de done
-- `docs/production-sheet.md`: hoja de produccion visual con tipografia, colores y reglas del sistema
-- `docs/roadmap.md`: hoja de ruta funcional y técnica para `Producción`, `Reportes`, `Incidencias`, `Equipos`, `Personal` e IA
-- `docs/colaboradores.md`: propuesta de portal móvil para colaboradores, permisos, flujos y modelo de datos sugerido
-- `.github/workflows/ci.yml`: verificación automática en push y PR
-- `.github/pull_request_template.md`: checklist mínima para cambios reales
-
-Comandos de verificación:
-
-```bash
-npm run lint
-npm run typecheck
-npm run check
+```mermaid
+flowchart LR
+  user["Producer / crew<br/>desktop or phone"] --> next["Next.js 16 App Router<br/>server components + actions"]
+  next -->|"@supabase/ssr"| sb[("Supabase<br/>Postgres · Auth · RLS")]
+  sb --> audit["audit_log<br/>(SQL triggers)"]
+  next -->|"/api/ai/*"| gem["Google Gemini<br/>(your key)"]
+  csv["CSV spreadsheet"] -->|"npm run import:csv"| sb
+  next --> cal["Google Calendar link<br/>WhatsApp message"]
 ```
 
-## Setup
+If environment variables are missing, the app shows a setup panel instead of failing the build.
 
-1. Instala dependencias:
+## Getting started
 
 ```bash
+git clone https://github.com/Santiagoc57/DashboardBasketpass.git
+cd DashboardBasketpass
 npm install
-```
-
-2. Crea tu entorno local:
-
-```bash
 cp .env.example .env.local
 ```
 
-3. Completa estas variables:
+Fill these variables (names only; never commit values):
 
-```bash
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
-NEXT_PUBLIC_APP_TIMEZONE=America/Bogota
-NEXT_PUBLIC_APP_URL=http://localhost:3000
-```
+| Variable | What it is |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | your Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | the public anon key |
+| `SUPABASE_SERVICE_ROLE_KEY` | server-only service key |
+| `NEXT_PUBLIC_APP_TIMEZONE` | e.g. `America/Bogota` |
+| `NEXT_PUBLIC_APP_URL` | e.g. `http://localhost:3000` |
+| `GEMINI_API_KEY` (optional) | enables the AI assist |
 
-4. En Supabase ejecuta:
-
-- `supabase/migrations/0001_initial.sql`
-- `supabase/migrations/0002_fix_audit_trigger.sql`
-- `supabase/migrations/0003_add_operator_roles.sql`
-- `supabase/migrations/0004_allow_collaborator_edit.sql`
-- `supabase/seed.sql`
-
-5. Crea o invita un usuario en Supabase Auth y luego promuévelo a admin:
+Then, in Supabase, run the migrations in `supabase/migrations/` in order and `supabase/seed.sql`. Invite a user in
+Supabase Auth and make it an admin:
 
 ```sql
-update public.profiles
-set role = 'admin'
-where id = '<AUTH_USER_ID>';
+update public.profiles set role = 'admin' where id = '<AUTH_USER_ID>';
 ```
 
-Roles disponibles:
-
-- `admin`: acceso total
-- `editor`: edición operativa general
-- `coordinator`: edición operativa sin administración global
-- `collaborator`: acceso móvil inicial a `Mi jornada` y edición operativa temporal mientras se completa el portal de cargas
-- `viewer`: solo lectura
-
-6. Levanta el proyecto:
+Start it:
 
 ```bash
 npm run dev
 ```
 
-## Importar CSV
-
-El importador mapea columnas típicas como `Día`, `Hora`, `Liga`, `Producción`, `Partido`, `Local`, `Visitante`, `Responsable`, `Observaciones` y trata el resto de columnas como roles.
+### Import a CSV
 
 ```bash
-npm run import:csv -- ./archivo.csv
+npm run import:csv -- ./schedule.csv                  # default time zone
+npm run import:csv -- ./schedule.csv America/Bogota   # explicit time zone
 ```
 
-También acepta una zona horaria por argumento:
+Columns such as `Día`, `Hora`, `Liga`, `Producción`, `Partido`, `Local`, `Visitante`, `Responsable` and
+`Observaciones` are mapped; every other column is treated as a role.
+
+## Routes
+
+| Route | Page |
+| --- | --- |
+| `/login` | sign in |
+| `/grid` | schedule grid |
+| `/match/[id]` | game detail |
+| `/mi-jornada` | my day (mobile) |
+| `/people`, `/roles`, `/teams` | crew, roles and teams |
+| `/reports`, `/incidents` | reports and incidents |
+| `/settings`, `/support` | settings and help |
+| `/api/health` | health check |
+
+## Project structure
+
+```text
+src/app/          routes: (auth), (dashboard), api/ (ai, matches, health, team-logo…)
+src/components/   grid, match, people, teams, reports, incidents, collaborators, ai, ui
+src/lib/          Supabase clients, data access, env validation
+supabase/         SQL migrations and seed
+tools/import/     CSV importer
+docs/             production sheet, roadmap, collaborator portal (Spanish)
+```
+
+## Quality
 
 ```bash
-npm run import:csv -- ./archivo.csv America/Bogota
+npm run lint
+npm run typecheck
+npm run check      # lint + typecheck + build
 ```
 
-## Rutas
+CI runs on every push and pull request. See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and the
+[roadmap](docs/roadmap.md).
 
-- `/login`
-- `/grid`
-- `/match/[id]`
-- `/mi-jornada`
-- `/people`
-- `/roles`
-- `/api/health`
+## Roles
 
-## Notas
-
-- Si faltan variables de entorno, la app muestra un panel de setup en lugar de romper durante el build.
-- La auditoría se genera desde triggers SQL sobre `matches`, `people`, `roles` y `assignments`.
-- Los conflictos por solape se calculan en el detalle del partido usando la ventana `kickoff_at + duration_minutes`.
+| Role | Can |
+| --- | --- |
+| `admin` | everything |
+| `editor` | general operational editing |
+| `coordinator` | operational editing without global admin |
+| `collaborator` | *My day* and temporary operational editing |
+| `viewer` | read only |
