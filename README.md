@@ -63,7 +63,7 @@ Fill these variables (names only; never commit values):
 | `SUPABASE_SERVICE_ROLE_KEY` | server-only service key |
 | `NEXT_PUBLIC_APP_TIMEZONE` | e.g. `America/Bogota` |
 | `NEXT_PUBLIC_APP_URL` | e.g. `http://localhost:3000` |
-| `GEMINI_API_KEY` (optional) | enables the AI assist |
+| `PORTAL_GEMINI_API_KEY` (optional) | server-side Gemini key for the AI assist (it can also be set in Settings) |
 
 Then, in Supabase, run the migrations in `supabase/migrations/` in order and `supabase/seed.sql`. Invite a user in
 Supabase Auth and make it an admin:
