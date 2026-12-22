@@ -1,15 +1,12 @@
-<div align="center">
-  <img src="docs/assets/banner.svg" alt="Basket Production" width="880">
-  <p><sub><strong>🇺🇸 English</strong> · <a href="docs/README.es.md">🇪🇸 Español</a></sub></p>
-  <p>
-    <a href="https://github.com/Santiagoc57/DashboardBasketpass/actions/workflows/ci.yml"><img src="https://github.com/Santiagoc57/DashboardBasketpass/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-    <img src="https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs" alt="Next.js 16">
-    <img src="https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ecf8e?logo=supabase&logoColor=white" alt="Supabase">
-    <img src="https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss&logoColor=white" alt="Tailwind 4">
-    <img src="https://img.shields.io/badge/AI-Gemini-8e75ff" alt="Gemini">
-  </p>
-  <p><strong>An operations dashboard for live sports production: who works which game, with what role, and what happened on air.</strong></p>
-</div>
+# Basket Production
+
+Assign broadcast crews and spot scheduling conflicts.
+
+**[Get started](#getting-started)** · [Español](docs/README.es.md) · [Contact](https://github.com/Santiagoc57/DashboardBasketpass/issues/new?title=Contact%20%7C%20Basket%20Production) · [![CI](https://github.com/Santiagoc57/DashboardBasketpass/actions/workflows/ci.yml/badge.svg)](https://github.com/Santiagoc57/DashboardBasketpass/actions/workflows/ci.yml)
+
+**Try it.** Use a test Supabase project and two fictional broadcasts. Assign the same person to overlapping time slots to check conflict detection before importing a real schedule.
+
+<img src="docs/assets/social-preview.png" width="480" alt="Basket Production · Live sports · Operations">
 
 **Basket Production** replaces the shared spreadsheet a broadcast team uses to plan a season. Every game is a record
 with its kickoff, league, production mode and crew; the grid shows the whole day or month at a glance, conflicts are
@@ -132,3 +129,11 @@ CI runs on every push and pull request. See [CONTRIBUTING.md](CONTRIBUTING.md), 
 | `coordinator` | operational editing without global admin |
 | `collaborator` | *My day* and temporary operational editing |
 | `viewer` | read only |
+
+## Contact and contributions
+
+Interested in Basket Production or a collaboration? [Feel free to contact me on GitHub](https://github.com/Santiagoc57/DashboardBasketpass/issues/new?title=Contact%20%7C%20Basket%20Production).
+
+[Report a bug](https://github.com/Santiagoc57/DashboardBasketpass/issues/new?template=bug.md) or [suggest a feature](https://github.com/Santiagoc57/DashboardBasketpass/issues/new?template=feature.md). For a first contribution, try the setup guide and send a correction for any step that was unclear.
+
+Issues are public. Leave out personal data and credentials. If this helped, consider a star or [explore my other projects](https://github.com/Santiagoc57?tab=repositories).

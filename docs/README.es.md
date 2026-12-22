@@ -1,8 +1,12 @@
-<div align="center"><img src="assets/banner.svg" alt="Basket Production" width="880"></div>
-
 # Basket Production
 
-<p align="center"><sub><a href="../README.md">🇺🇸 English</a> · <strong>🇪🇸 Español</strong></sub></p>
+Asigna equipos de transmisión y detecta cruces de horarios.
+
+**[Cómo empezar](#setup)** · [English](../README.md) · [Contacto](https://github.com/Santiagoc57/DashboardBasketpass/issues/new?title=Contacto%20%7C%20Basket%20Production) · [![CI](https://github.com/Santiagoc57/DashboardBasketpass/actions/workflows/ci.yml/badge.svg)](https://github.com/Santiagoc57/DashboardBasketpass/actions/workflows/ci.yml)
+
+**Primera prueba.** Usa un proyecto de prueba de Supabase y dos transmisiones ficticias. Asigna a la misma persona en horarios superpuestos para comprobar la detección de conflictos antes de importar la programación real.
+
+<img src="assets/social-preview.png" width="480" alt="Basket Production · Live sports · Operations">
 
 Dashboard operativo para programación deportiva con Next.js, Tailwind y Supabase.
 
@@ -125,3 +129,11 @@ npm run import:csv -- ./archivo.csv America/Bogota
 - Si faltan variables de entorno, la app muestra un panel de setup en lugar de romper durante el build.
 - La auditoría se genera desde triggers SQL sobre `matches`, `people`, `roles` y `assignments`.
 - Los conflictos por solape se calculan en el detalle del partido usando la ventana `kickoff_at + duration_minutes`.
+
+## Contacto y colaboración
+
+¿Te interesa Basket Production o quieres colaborar? [No dudes en contactarme por GitHub](https://github.com/Santiagoc57/DashboardBasketpass/issues/new?title=Contacto%20%7C%20Basket%20Production).
+
+[Reporta un error](https://github.com/Santiagoc57/DashboardBasketpass/issues/new?template=bug.md) o [propón una mejora](https://github.com/Santiagoc57/DashboardBasketpass/issues/new?template=feature.md). Para empezar, prueba la guía y envía una corrección con el paso que te generó dudas.
+
+Los reportes son públicos. Omite datos personales y credenciales. Si te resultó útil, puedes dejar una estrella o [ver mis otros proyectos](https://github.com/Santiagoc57?tab=repositories).
